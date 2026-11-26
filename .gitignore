@@ -1,0 +1,45 @@
+# Secrets and machine config
+.env
+*.key
+*-key.bin
+**/.cache/
+
+# Weights, archives, and binaries (never ship a model)
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+*.exe
+*.dll
+*.so
+*.dylib
+*.enc
+*.dec
+*.zip
+*.7z
+*.tar
+*.tar.gz
+
+# Local runtime and data
+data/
+runtime/
+output/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+*.log
+*.err
+*.db
+*.db-wal
+*.db-shm
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

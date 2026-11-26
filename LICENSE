@@ -1,0 +1,10 @@
+Copyright (c) 2026 Rogue Intelligence INC. All rights reserved.
+
+This repository is the official Valhalla LLM Boost framework.
+
+A separate license is required for commercial use, redistribution, or
+modification beyond evaluation. Contact licensing@rogue-intelligence.com.
+
+This repository does not grant any rights to language-model weights,
+GGUF files, or the private Valhalla engine. A bound model is provided
+by the user and is not shipped with this framework.

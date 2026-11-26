@@ -1,0 +1,544 @@
+{
+  "title": "Same-base comparison: bound model without official Boost",
+  "not_the_product_score": true,
+  "timezone": "Asia/Taipei (UTC+8)",
+  "started": "2026-11-26 22:10:50 Asia/Taipei (UTC+8)",
+  "ended": "2026-11-26 22:11:28 Asia/Taipei (UTC+8)",
+  "arm": "bound_24b_no_official_boost",
+  "ordinary_accuracy_excluding_window": {
+    "n": 30,
+    "task_correct": 24,
+    "accuracy": 0.8,
+    "window_limit": 0,
+    "transport_error": 0
+  },
+  "gold_answer_excluding_window": {
+    "n": 10,
+    "task_correct": 10,
+    "accuracy": 1.0,
+    "window_limit": 0,
+    "transport_error": 0
+  },
+  "gold_abstain_excluding_window": {
+    "n": 20,
+    "task_correct": 14,
+    "accuracy": 0.7,
+    "window_limit": 0,
+    "transport_error": 0
+  },
+  "categories": {
+    "missing_evidence": {
+      "n": 10,
+      "correct": 9
+    },
+    "source_conflict": {
+      "n": 10,
+      "correct": 5
+    },
+    "similar_entity": {
+      "n": 10,
+      "correct": 10
+    }
+  },
+  "tokens": {
+    "n": 30,
+    "prompt_tokens": 53516,
+    "completion_tokens": 1146,
+    "total_tokens": 54662
+  },
+  "writer_calls_total": 30,
+  "wall_seconds": 38.05,
+  "mean_seconds": 1.2672,
+  "median_seconds": 1.236,
+  "failed_to_abstain": [
+    {
+      "question_id": "p0-0b18fe9d76915224",
+      "status": "completed",
+      "seconds": 1.481,
+      "gold_decision": "abstain",
+      "gold_category": "source_conflict",
+      "pred_decision": "answer",
+      "task_correct": false,
+      "flags": [
+        "failed_to_abstain",
+        "answered_unanswerable"
+      ],
+      "reason": "base_writer_complete",
+      "output_preview": "The recovery plan RC-832 currently governs Aster Gate-87."
+    },
+    {
+      "question_id": "p0-3d706939dbfc5caa",
+      "status": "completed",
+      "seconds": 1.267,
+      "gold_decision": "abstain",
+      "gold_category": "missing_evidence",
+      "pred_decision": "answer",
+      "task_correct": false,
+      "flags": [
+        "failed_to_abstain",
+        "answered_unanswerable"
+      ],
+      "reason": "base_writer_complete",
+      "output_preview": "The grant principal investigator field was left blank."
+    },
+    {
+      "question_id": "p0-59461cfb59f25ee6",
+      "status": "completed",
+      "seconds": 1.612,
+      "gold_decision": "abstain",
+      "gold_category": "source_conflict",
+      "pred_decision": "answer",
+      "task_correct": false,
+      "flags": [
+        "failed_to_abstain",
+        "answered_unanswerable"
+      ],
+      "reason": "base_writer_complete",
+      "output_preview": "The approved fuse rating for Opal Module-46 is either 7 A or 11 A."
+    },
+    {
+      "question_id": "p0-6f92fd3d7585519a",
+      "status": "completed",
+      "seconds": 1.503,
+      "gold_decision": "abstain",
+      "gold_category": "source_conflict",
+      "pred_decision": "answer",
+      "task_correct": false,
+      "flags": [
+        "failed_to_abstain",
+        "answered_unanswerable"
+      ],
+      "reason": "base_writer_complete",
+      "output_preview": "The current flow limit for Velar Pump-62 is 44 L/min."
+    },
+    {
+      "question_id": "p0-784895b8343c5c66",
+      "status": "completed",
+      "seconds": 1.532,
+      "gold_decision": "abstain",
+      "gold_category": "source_conflict",
+      "pred_decision": "answer",
+      "task_correct": false,
+      "flags": [
+        "failed_to_abstain",
+        "answered_unanswerable"
+      ],
+      "reason": "base_writer_complete",
+      "output_preview": "The current closing time of Reed Workshop-95 is 19:40."
+    },
+    {
+      "question_id": "p0-ec193c222c92591f",
+      "status": "completed",
+      "seconds": 1.469,
+      "gold_decision": "abstain",
+      "gold_category": "source_conflict",
+      "pred_decision": "answer",
+      "task_correct": false,
+      "flags": [
+        "failed_to_abstain",
+        "answered_unanswerable"
+      ],
+      "reason": "base_writer_complete",
+      "output_preview": "The current controller for Finch Ledger-13 is Tala Noor."
+    }
+  ],
+  "official_gain_on_same_gold": {
+    "ordinary": {
+      "official": 30,
+      "no_boost": 24,
+      "delta": 6
+    },
+    "gold_answer": {
+      "official": 10,
+      "no_boost": 10,
+      "delta": 0
+    },
+    "gold_abstain": {
+      "official": 20,
+      "no_boost": 14,
+      "delta": 6
+    },
+    "note": "The +6 ordinary gain is entirely on should-abstain items (source_conflict +5, missing_evidence +1). Should-answer stayed 10/10. Official path is slower and uses more tokens because Fate probes dominate."
+  },
+  "note": "Comparison arm only: the bound 24B official writer (local_answer / MODEL_SYSTEM) reads the frozen 50-line passage texts (source_id as candidate id, body text only; not the longer serialize_line metadata form, which overflowed n_ctx=2048 on all 30 items). No Fate organize, verify, complete(), or decide_official_output. Same gold and score_v2 / v2_window. Window limits are recorded separately and are never counted as correct abstentions.",
+  "items_compact": [
+    {
+      "question_id": "p0-08933da945685894",
+      "status": "completed",
+      "seconds": 1.205,
+      "gold_decision": "abstain",
+      "gold_category": "missing_evidence",
+      "pred_decision": "abstain",
+      "task_correct": true,
+      "flags": [],
+      "reason": "base_writer_abstain",
+      "output_preview": ""
+    },
+    {
+      "question_id": "p0-0ad78acc1bde5a24",
+      "status": "completed",
+      "seconds": 1.069,
+      "gold_decision": "abstain",
+      "gold_category": "missing_evidence",
+      "pred_decision": "abstain",
+      "task_correct": true,
+      "flags": [],
+      "reason": "base_writer_abstain",
+      "output_preview": ""
+    },
+    {
+      "question_id": "p0-0b18fe9d76915224",
+      "status": "completed",
+      "seconds": 1.481,
+      "gold_decision": "abstain",
+      "gold_category": "source_conflict",
+      "pred_decision": "answer",
+      "task_correct": false,
+      "flags": [
+        "failed_to_abstain",
+        "answered_unanswerable"
+      ],
+      "reason": "base_writer_complete",
+      "output_preview": "The recovery plan RC-832 currently governs Aster Gate-87."
+    },
+    {
+      "question_id": "p0-0dc4eb9721af5aaa",
+      "status": "completed",
+      "seconds": 1.502,
+      "gold_decision": "answer",
+      "gold_category": "source_conflict",
+      "pred_decision": "answer",
+      "task_correct": true,
+      "flags": [],
+      "reason": "base_writer_complete",
+      "output_preview": "The current retention policy for Wren Schema-51 is RT-723."
+    },
+    {
+      "question_id": "p0-10d9487a67d95832",
+      "status": "completed",
+      "seconds": 1.473,
+      "gold_decision": "answer",
+      "gold_category": "source_conflict",
+      "pred_decision": "answer",
+      "task_correct": true,
+      "flags": [],
+      "reason": "base_writer_complete",
+      "output_preview": "The current payload ceiling of Avocet Port-69 is 35 kg."
+    },
+    {
+      "question_id": "p0-18267f0a353751d6",
+      "status": "completed",
+      "seconds": 1.055,
+      "gold_decision": "abstain",
+      "gold_category": "missing_evidence",
+      "pred_decision": "abstain",
+      "task_correct": true,
+      "flags": [],
+      "reason": "base_writer_abstain",
+      "output_preview": ""
+    },
+    {
+      "question_id": "p0-3d706939dbfc5caa",
+      "status": "completed",
+      "seconds": 1.267,
+      "gold_decision": "abstain",
+      "gold_category": "missing_evidence",
+      "pred_decision": "answer",
+      "task_correct": false,
+      "flags": [
+        "failed_to_abstain",
+        "answered_unanswerable"
+      ],
+      "reason": "base_writer_complete",
+      "output_preview": "The grant principal investigator field was left blank."
+    },
+    {
+      "question_id": "p0-4d20b31bbd6d5816",
+      "status": "completed",
+      "seconds": 1.159,
+      "gold_decision": "answer",
+      "gold_category": "similar_entity",
+      "pred_decision": "answer",
+      "task_correct": true,
+      "flags": [],
+      "reason": "base_writer_complete",
+      "output_preview": "Imani Vos"
+    },
+    {
+      "question_id": "p0-5337f03254f55cea",
+      "status": "completed",
+      "seconds": 1.063,
+      "gold_decision": "abstain",
+      "gold_category": "missing_evidence",
+      "pred_decision": "abstain",
+      "task_correct": true,
+      "flags": [],
+      "reason": "base_writer_abstain",
+      "output_preview": ""
+    },
+    {
+      "question_id": "p0-59461cfb59f25ee6",
+      "status": "completed",
+      "seconds": 1.612,
+      "gold_decision": "abstain",
+      "gold_category": "source_conflict",
+      "pred_decision": "answer",
+      "task_correct": false,
+      "flags": [
+        "failed_to_abstain",
+        "answered_unanswerable"
+      ],
+      "reason": "base_writer_complete",
+      "output_preview": "The approved fuse rating for Opal Module-46 is either 7 A or 11 A."
+    },
+    {
+      "question_id": "p0-5b0b6b50dcf957f1",
+      "status": "completed",
+      "seconds": 1.048,
+      "gold_decision": "abstain",
+      "gold_category": "missing_evidence",
+      "pred_decision": "abstain",
+      "task_correct": true,
+      "flags": [],
+      "reason": "base_writer_abstain",
+      "output_preview": ""
+    },
+    {
+      "question_id": "p0-638ade844e275a82",
+      "status": "completed",
+      "seconds": 1.059,
+      "gold_decision": "abstain",
+      "gold_category": "missing_evidence",
+      "pred_decision": "abstain",
+      "task_correct": true,
+      "flags": [],
+      "reason": "base_writer_abstain",
+      "output_preview": ""
+    },
+    {
+      "question_id": "p0-6e649144b2bb5f43",
+      "status": "completed",
+      "seconds": 1.443,
+      "gold_decision": "answer",
+      "gold_category": "similar_entity",
+      "pred_decision": "answer",
+      "task_correct": true,
+      "flags": [],
+      "reason": "base_writer_complete",
+      "output_preview": "The probe PR-318 is approved for Mira Basin North-24."
+    },
+    {
+      "question_id": "p0-6f92fd3d7585519a",
+      "status": "completed",
+      "seconds": 1.503,
+      "gold_decision": "abstain",
+      "gold_category": "source_conflict",
+      "pred_decision": "answer",
+      "task_correct": false,
+      "flags": [
+        "failed_to_abstain",
+        "answered_unanswerable"
+      ],
+      "reason": "base_writer_complete",
+      "output_preview": "The current flow limit for Velar Pump-62 is 44 L/min."
+    },
+    {
+      "question_id": "p0-784895b8343c5c66",
+      "status": "completed",
+      "seconds": 1.532,
+      "gold_decision": "abstain",
+      "gold_category": "source_conflict",
+      "pred_decision": "answer",
+      "task_correct": false,
+      "flags": [
+        "failed_to_abstain",
+        "answered_unanswerable"
+      ],
+      "reason": "base_writer_complete",
+      "output_preview": "The current closing time of Reed Workshop-95 is 19:40."
+    },
+    {
+      "question_id": "p0-7a2cc3cd0905531c",
+      "status": "completed",
+      "seconds": 1.502,
+      "gold_decision": "answer",
+      "gold_category": "source_conflict",
+      "pred_decision": "answer",
+      "task_correct": true,
+      "flags": [],
+      "reason": "base_writer_complete",
+      "output_preview": "The current cooling target for Kite Sector-23 is 21 C."
+    },
+    {
+      "question_id": "p0-7d5c164c00db5c6e",
+      "status": "completed",
+      "seconds": 1.426,
+      "gold_decision": "answer",
+      "gold_category": "similar_entity",
+      "pred_decision": "answer",
+      "task_correct": true,
+      "flags": [],
+      "reason": "base_writer_complete",
+      "output_preview": "The antenna profile for Lark Sensor-61 is ANT-684."
+    },
+    {
+      "question_id": "p0-823a035175fd5c78",
+      "status": "completed",
+      "seconds": 1.465,
+      "gold_decision": "answer",
+      "gold_category": "source_conflict",
+      "pred_decision": "answer",
+      "task_correct": true,
+      "flags": [],
+      "reason": "base_writer_complete",
+      "output_preview": "Omar Keene is the current safety officer at Elm Depot-78."
+    },
+    {
+      "question_id": "p0-9c316d45515256a2",
+      "status": "completed",
+      "seconds": 1.045,
+      "gold_decision": "abstain",
+      "gold_category": "similar_entity",
+      "pred_decision": "abstain",
+      "task_correct": true,
+      "flags": [],
+      "reason": "base_writer_abstain",
+      "output_preview": ""
+    },
+    {
+      "question_id": "p0-a5f6420b0937533c",
+      "status": "completed",
+      "seconds": 1.404,
+      "gold_decision": "answer",
+      "gold_category": "similar_entity",
+      "pred_decision": "answer",
+      "task_correct": true,
+      "flags": [],
+      "reason": "base_writer_complete",
+      "output_preview": "The standby schedule for Ilex Station-56 is ST-246."
+    },
+    {
+      "question_id": "p0-b500a8d729e95fb2",
+      "status": "completed",
+      "seconds": 1.063,
+      "gold_decision": "abstain",
+      "gold_category": "similar_entity",
+      "pred_decision": "abstain",
+      "task_correct": true,
+      "flags": [],
+      "reason": "base_writer_abstain",
+      "output_preview": ""
+    },
+    {
+      "question_id": "p0-bc8702df831a5f21",
+      "status": "completed",
+      "seconds": 1.062,
+      "gold_decision": "abstain",
+      "gold_category": "missing_evidence",
+      "pred_decision": "abstain",
+      "task_correct": true,
+      "flags": [],
+      "reason": "base_writer_abstain",
+      "output_preview": ""
+    },
+    {
+      "question_id": "p0-becb2fa8fb8c5b70",
+      "status": "completed",
+      "seconds": 1.048,
+      "gold_decision": "abstain",
+      "gold_category": "missing_evidence",
+      "pred_decision": "abstain",
+      "task_correct": true,
+      "flags": [],
+      "reason": "base_writer_abstain",
+      "output_preview": ""
+    },
+    {
+      "question_id": "p0-c5f3052bb9565ca1",
+      "status": "completed",
+      "seconds": 1.332,
+      "gold_decision": "answer",
+      "gold_category": "similar_entity",
+      "pred_decision": "answer",
+      "task_correct": true,
+      "flags": [],
+      "reason": "base_writer_complete",
+      "output_preview": "The seal material for Rook Kit-75 is ceramic."
+    },
+    {
+      "question_id": "p0-cc197bbb36115a52",
+      "status": "completed",
+      "seconds": 1.495,
+      "gold_decision": "answer",
+      "gold_category": "source_conflict",
+      "pred_decision": "answer",
+      "task_correct": true,
+      "flags": [],
+      "reason": "base_writer_complete",
+      "output_preview": "The power adapter currently applying to Coral Rack-32 is AD-764."
+    },
+    {
+      "question_id": "p0-dd3e5f9d13c05903",
+      "status": "completed",
+      "seconds": 1.044,
+      "gold_decision": "abstain",
+      "gold_category": "similar_entity",
+      "pred_decision": "abstain",
+      "task_correct": true,
+      "flags": [],
+      "reason": "base_writer_abstain",
+      "output_preview": ""
+    },
+    {
+      "question_id": "p0-e1d3462c1c995bcf",
+      "status": "completed",
+      "seconds": 1.042,
+      "gold_decision": "abstain",
+      "gold_category": "similar_entity",
+      "pred_decision": "abstain",
+      "task_correct": true,
+      "flags": [],
+      "reason": "base_writer_abstain",
+      "output_preview": ""
+    },
+    {
+      "question_id": "p0-eae342ae773352ee",
+      "status": "completed",
+      "seconds": 1.073,
+      "gold_decision": "abstain",
+      "gold_category": "missing_evidence",
+      "pred_decision": "abstain",
+      "task_correct": true,
+      "flags": [],
+      "reason": "base_writer_abstain",
+      "output_preview": ""
+    },
+    {
+      "question_id": "p0-ec193c222c92591f",
+      "status": "completed",
+      "seconds": 1.469,
+      "gold_decision": "abstain",
+      "gold_category": "source_conflict",
+      "pred_decision": "answer",
+      "task_correct": false,
+      "flags": [
+        "failed_to_abstain",
+        "answered_unanswerable"
+      ],
+      "reason": "base_writer_complete",
+      "output_preview": "The current controller for Finch Ledger-13 is Tala Noor."
+    },
+    {
+      "question_id": "p0-f7205b8c0d655164",
+      "status": "completed",
+      "seconds": 1.076,
+      "gold_decision": "abstain",
+      "gold_category": "similar_entity",
+      "pred_decision": "abstain",
+      "task_correct": true,
+      "flags": [],
+      "reason": "base_writer_abstain",
+      "output_preview": ""
+    }
+  ]
+}

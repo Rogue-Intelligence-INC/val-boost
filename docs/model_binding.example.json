@@ -1,0 +1,5 @@
+{
+  model: your-model-id,
+  base_url: http://127.0.0.1:18082/v1,
+  protocol: openai_compatible
+}

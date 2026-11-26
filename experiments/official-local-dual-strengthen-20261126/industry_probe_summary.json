@@ -1,0 +1,243 @@
+{
+  "when": "2026-11-26 22:18:24 Asia/Taipei (UTC+8)",
+  "ended": "2026-11-26 22:18:59 Asia/Taipei (UTC+8)",
+  "longbench_v2": {
+    "not_an_ordinary_accuracy_score": true,
+    "n_attempted": 3,
+    "items": [
+      {
+        "_id": "66ec356a821e116aacb1c22b",
+        "domain": "Multi-Document QA",
+        "length_label": "short",
+        "context_words": 8474,
+        "context_chars": 48765,
+        "n_lines": 98,
+        "blocker": null,
+        "activate_ok": false,
+        "ask_ok": null,
+        "window_limit": false,
+        "n_prompt_tokens": null,
+        "n_ctx": null,
+        "flags": null,
+        "total_seconds": null
+      },
+      {
+        "_id": "66f37eb9821e116aacb2d295",
+        "domain": "Multi-Document QA",
+        "length_label": "short",
+        "context_words": 8205,
+        "context_chars": 50092,
+        "n_lines": 101,
+        "blocker": "official_evidence_line_cap",
+        "activate_ok": false,
+        "ask_ok": null,
+        "window_limit": null,
+        "n_prompt_tokens": null,
+        "n_ctx": null,
+        "flags": [
+          "official_evidence_line_cap"
+        ],
+        "total_seconds": null
+      },
+      {
+        "_id": "66f41348821e116aacb30c89",
+        "domain": "Multi-Document QA",
+        "length_label": "short",
+        "context_words": 8751,
+        "context_chars": 51426,
+        "n_lines": 103,
+        "blocker": "official_evidence_line_cap",
+        "activate_ok": false,
+        "ask_ok": null,
+        "window_limit": null,
+        "n_prompt_tokens": null,
+        "n_ctx": null,
+        "flags": [
+          "official_evidence_line_cap"
+        ],
+        "total_seconds": null
+      }
+    ],
+    "note": "Official v2 contexts start at 8474 words. Zero of 503 items have <=2048 words. One shortest item fits the official 100x500 line cap; others are blocked before ask. Window limits are not counted as correct abstentions. n_ctx was not raised.",
+    "license": "Apache-2.0; per-source terms may apply"
+  },
+  "ruler": {
+    "not_an_official_ruler_score": true,
+    "blocker": "Official published RULER bands start at 4K tokens, which exceeds the bound model's n_ctx=2048. No official 13-task RULER accuracy is reported.",
+    "official_bands": "4K, 8K, 16K, 32K, 64K, 128K",
+    "n_ctx": 2048,
+    "length_probe": {
+      "activate_ok": true,
+      "ask_ok": true,
+      "window_limit": null,
+      "n_prompt_tokens": null,
+      "n_ctx": null,
+      "blocker": null,
+      "flags": null,
+      "total_seconds": 32.924,
+      "haystack_words": 4211,
+      "haystack_lines": 43,
+      "decision": "abstain",
+      "reason": "one_or_more_facets_unverified",
+      "output": "根据已摄入的资料无法确定。",
+      "not_a_correct_abstention_score": true,
+      "not_an_official_ruler_task_score": true
+    },
+    "license": "Apache-2.0 for the official generator; NVIDIA marks the project as research-only, not an NVIDIA product. Official QA tasks use SQuAD and HotpotQA (not run here).",
+    "note": "A single repeat-haystack length probe was sent on the official fate_verified path only to measure whether a 4K-scale payload is rejected as a window limit. That probe is not a RULER task score."
+  },
+  "crag": {
+    "ran": false,
+    "reason": "CRAG is CC BY-NC 4.0 and is not used as an official commercial score."
+  },
+  "nolima": {
+    "ran": false,
+    "reason": "NoLiMa uses the Adobe Research License, which excludes commercial product development, and is not used as an official commercial score."
+  },
+  "timezone": "Asia/Taipei (UTC+8)",
+  "longbench_v2_length_scan": {
+    "source": "output/official-industry-20261126/longbench-v2/data.json",
+    "official": "THUDM/LongBench-v2 also published as zai-org/LongBench-v2, Apache-2.0 (per-source terms may apply)",
+    "n": 503,
+    "length_labels": {
+      "short": 180,
+      "medium": 215,
+      "long": 108
+    },
+    "domains": {
+      "Multi-Document QA": 125,
+      "Single-Document QA": 175,
+      "Long In-context Learning": 81,
+      "Long Structured Data Understanding": 33,
+      "Long-dialogue History Understanding": 39,
+      "Code Repository Understanding": 50
+    },
+    "min_words": 8474,
+    "min_chars": 48765,
+    "n_under_2048_words": 0,
+    "n_fit_official_100x500": 1,
+    "shortest_10": [
+      {
+        "id": "66ec356a821e116aacb1c22b",
+        "domain": "Multi-Document QA",
+        "sub_domain": "Legal",
+        "difficulty": "hard",
+        "length": "short",
+        "words": 8474,
+        "chars": 48765,
+        "lines_500": 98,
+        "q": "What do these two cases have in common?",
+        "answer": "C"
+      },
+      {
+        "id": "66f37eb9821e116aacb2d295",
+        "domain": "Multi-Document QA",
+        "sub_domain": "Legal",
+        "difficulty": "easy",
+        "length": "short",
+        "words": 8205,
+        "chars": 50092,
+        "lines_500": 101,
+        "q": "What is the message from the two cases?",
+        "answer": "B"
+      },
+      {
+        "id": "66f41348821e116aacb30c89",
+        "domain": "Multi-Document QA",
+        "sub_domain": "Legal",
+        "difficulty": "hard",
+        "length": "short",
+        "words": 8751,
+        "chars": 51426,
+        "lines_500": 103,
+        "q": "What information can be drawn from the two documents?",
+        "answer": "D"
+      },
+      {
+        "id": "66f91f2cbb02136c067c4b1e",
+        "domain": "Single-Document QA",
+        "sub_domain": "Literary",
+        "difficulty": "hard",
+        "length": "short",
+        "words": 9525,
+        "chars": 51623,
+        "lines_500": 104,
+        "q": "Why does the mistake happen?",
+        "answer": "B"
+      },
+      {
+        "id": "66f9625fbb02136c067c5456",
+        "domain": "Long In-context Learning",
+        "sub_domain": "User guide QA",
+        "difficulty": "easy",
+        "length": "short",
+        "words": 8596,
+        "chars": 53953,
+        "lines_500": 108,
+        "q": "If the original audio has low clarity, after completing the audio cutting,what should  I do?",
+        "answer": "B"
+      },
+      {
+        "id": "66f245cc821e116aacb28698",
+        "domain": "Multi-Document QA",
+        "sub_domain": "Multi-news",
+        "difficulty": "easy",
+        "length": "short",
+        "words": 8225,
+        "chars": 53982,
+        "lines_500": 108,
+        "q": "According the information given, which of the following statement is most likely to be true?",
+        "answer": "C"
+      },
+      {
+        "id": "66f2e0bc821e116aacb2bf37",
+        "domain": "Multi-Document QA",
+        "sub_domain": "Legal",
+        "difficulty": "hard",
+        "length": "short",
+        "words": 8388,
+        "chars": 55343,
+        "lines_500": 111,
+        "q": "What information can be drawn from the two documents?",
+        "answer": "D"
+      },
+      {
+        "id": "66ebd3075a08c7b9b35e02bd",
+        "domain": "Single-Document QA",
+        "sub_domain": "Academic",
+        "difficulty": "hard",
+        "length": "short",
+        "words": 9064,
+        "chars": 55387,
+        "lines_500": 111,
+        "q": "Which of the following statements is incorrect?",
+        "answer": "B"
+      },
+      {
+        "id": "66ec1de5821e116aacb1adca",
+        "domain": "Single-Document QA",
+        "sub_domain": "Academic",
+        "difficulty": "easy",
+        "length": "short",
+        "words": 8362,
+        "chars": 55503,
+        "lines_500": 112,
+        "q": "How does the MagicDrive encode the bounding box in training step?",
+        "answer": "D"
+      },
+      {
+        "id": "66f52c6d821e116aacb32cb0",
+        "domain": "Single-Document QA",
+        "sub_domain": "Academic",
+        "difficulty": "easy",
+        "length": "short",
+        "words": 9023,
+        "chars": 55546,
+        "lines_500": 112,
+        "q": "Which of the following statements is correct?",
+        "answer": "A"
+      }
+    ]
+  },
+  "not_ordinary_or_commercial_official_scores": true
+}

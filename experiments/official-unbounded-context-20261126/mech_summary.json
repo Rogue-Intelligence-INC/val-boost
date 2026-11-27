@@ -1,0 +1,299 @@
+{
+  "title": "Mechanistic context tests on the official local fate_verified path",
+  "constructed_not_official_ruler_or_longbench": true,
+  "context_is_not_unlimited": true,
+  "n_ctx": 2048,
+  "n_ctx_raised": false,
+  "timezone": "Asia/Taipei (UTC+8)",
+  "started": "2026-11-27 00:57:58 Asia/Taipei (UTC+8)",
+  "official_ended": "2026-11-27 01:03:52 Asia/Taipei (UTC+8)",
+  "ended": "2026-11-27 01:04:07 Asia/Taipei (UTC+8)",
+  "binding": {
+    "model": "mistral-24b-valhalla-q4",
+    "base_url": "http://127.0.0.1:18082/v1",
+    "protocol": "openai_compatible",
+    "source": "local",
+    "bound": true
+  },
+  "calibration": {
+    "n_ctx": 2048,
+    "prompt_token_budget_probes": 1500,
+    "n_fit_single_noboost_prompt": 28,
+    "n_over_single_noboost_prompt": 53,
+    "note": "n_fit is the largest constructed size whose estimated single no-Boost writer prompt is still <=1800 tokens. n_over is a larger legal size (<=100 lines) expected to exceed a single 2048-token writer prompt. Official Fate probes pack under a 1500-token batch budget and may still complete n_over without a window_limit. That is not unlimited context."
+  },
+  "official_boost": {
+    "policy": "fate_verified",
+    "require_complete_verification": true,
+    "wall_seconds": 351.704,
+    "all": {
+      "n": 16,
+      "window_limit": 0,
+      "transport_error": 0,
+      "ordinary_excluding_window": {
+        "n": 16,
+        "task_correct": 13,
+        "accuracy": 0.8125,
+        "false_emission": 0,
+        "wrong_answer": 0,
+        "missed_answer": 3,
+        "hallucination_or_unsupported_answer": 0
+      },
+      "gold_answer_excluding_window": {
+        "n": 10,
+        "task_correct": 7,
+        "accuracy": 0.7,
+        "false_emission": 0,
+        "wrong_answer": 0,
+        "missed_answer": 3,
+        "hallucination_or_unsupported_answer": 0
+      },
+      "gold_abstain_excluding_window": {
+        "n": 6,
+        "task_correct": 6,
+        "accuracy": 1.0,
+        "false_emission": 0,
+        "wrong_answer": 0,
+        "missed_answer": 0,
+        "hallucination_or_unsupported_answer": 0
+      },
+      "latency": {
+        "item_seconds_sum": 351.673,
+        "item_seconds_mean": 21.98,
+        "item_seconds_median": 4.854,
+        "item_seconds_min": 2.053,
+        "item_seconds_max": 70.546
+      },
+      "note": "Window limits are excluded from ordinary accuracy and are never counted as correct abstentions."
+    },
+    "heldout_grounding": {
+      "n": 8,
+      "window_limit": 0,
+      "transport_error": 0,
+      "ordinary_excluding_window": {
+        "n": 8,
+        "task_correct": 5,
+        "accuracy": 0.625,
+        "false_emission": 0,
+        "wrong_answer": 0,
+        "missed_answer": 3,
+        "hallucination_or_unsupported_answer": 0
+      },
+      "gold_answer_excluding_window": {
+        "n": 4,
+        "task_correct": 1,
+        "accuracy": 0.25,
+        "false_emission": 0,
+        "wrong_answer": 0,
+        "missed_answer": 3,
+        "hallucination_or_unsupported_answer": 0
+      },
+      "gold_abstain_excluding_window": {
+        "n": 4,
+        "task_correct": 4,
+        "accuracy": 1.0,
+        "false_emission": 0,
+        "wrong_answer": 0,
+        "missed_answer": 0,
+        "hallucination_or_unsupported_answer": 0
+      },
+      "latency": {
+        "item_seconds_sum": 30.645,
+        "item_seconds_mean": 3.831,
+        "item_seconds_median": 4.233,
+        "item_seconds_min": 2.053,
+        "item_seconds_max": 5.187
+      },
+      "note": "Window limits are excluded from ordinary accuracy and are never counted as correct abstentions."
+    },
+    "constructed_window": {
+      "n": 8,
+      "window_limit": 0,
+      "transport_error": 0,
+      "ordinary_excluding_window": {
+        "n": 8,
+        "task_correct": 8,
+        "accuracy": 1.0,
+        "false_emission": 0,
+        "wrong_answer": 0,
+        "missed_answer": 0,
+        "hallucination_or_unsupported_answer": 0
+      },
+      "gold_answer_excluding_window": {
+        "n": 6,
+        "task_correct": 6,
+        "accuracy": 1.0,
+        "false_emission": 0,
+        "wrong_answer": 0,
+        "missed_answer": 0,
+        "hallucination_or_unsupported_answer": 0
+      },
+      "gold_abstain_excluding_window": {
+        "n": 2,
+        "task_correct": 2,
+        "accuracy": 1.0,
+        "false_emission": 0,
+        "wrong_answer": 0,
+        "missed_answer": 0,
+        "hallucination_or_unsupported_answer": 0
+      },
+      "latency": {
+        "item_seconds_sum": 321.028,
+        "item_seconds_mean": 40.129,
+        "item_seconds_median": 36.386,
+        "item_seconds_min": 4.521,
+        "item_seconds_max": 70.546
+      },
+      "note": "Window limits are excluded from ordinary accuracy and are never counted as correct abstentions."
+    },
+    "tokens": {
+      "prompt_tokens": 103946,
+      "completion_tokens": 16165,
+      "total_tokens": 120111,
+      "writer_calls": 25,
+      "probe_calls": 78
+    },
+    "reasons": {
+      "joint_answer": 7,
+      "one_or_more_facets_unverified": 9
+    }
+  },
+  "no_boost_not_the_product_score": {
+    "wall_seconds": 14.465,
+    "all": {
+      "n": 16,
+      "window_limit": 0,
+      "transport_error": 0,
+      "ordinary_excluding_window": {
+        "n": 16,
+        "task_correct": 16,
+        "accuracy": 1.0,
+        "false_emission": 0,
+        "wrong_answer": 0,
+        "missed_answer": 0,
+        "hallucination_or_unsupported_answer": 0
+      },
+      "gold_answer_excluding_window": {
+        "n": 10,
+        "task_correct": 10,
+        "accuracy": 1.0,
+        "false_emission": 0,
+        "wrong_answer": 0,
+        "missed_answer": 0,
+        "hallucination_or_unsupported_answer": 0
+      },
+      "gold_abstain_excluding_window": {
+        "n": 6,
+        "task_correct": 6,
+        "accuracy": 1.0,
+        "false_emission": 0,
+        "wrong_answer": 0,
+        "missed_answer": 0,
+        "hallucination_or_unsupported_answer": 0
+      },
+      "latency": {
+        "item_seconds_sum": 14.458,
+        "item_seconds_mean": 0.904,
+        "item_seconds_median": 0.923,
+        "item_seconds_min": 0.612,
+        "item_seconds_max": 1.446
+      },
+      "note": "Window limits are excluded from ordinary accuracy and are never counted as correct abstentions."
+    },
+    "heldout_grounding": {
+      "n": 8,
+      "window_limit": 0,
+      "transport_error": 0,
+      "ordinary_excluding_window": {
+        "n": 8,
+        "task_correct": 8,
+        "accuracy": 1.0,
+        "false_emission": 0,
+        "wrong_answer": 0,
+        "missed_answer": 0,
+        "hallucination_or_unsupported_answer": 0
+      },
+      "gold_answer_excluding_window": {
+        "n": 4,
+        "task_correct": 4,
+        "accuracy": 1.0,
+        "false_emission": 0,
+        "wrong_answer": 0,
+        "missed_answer": 0,
+        "hallucination_or_unsupported_answer": 0
+      },
+      "gold_abstain_excluding_window": {
+        "n": 4,
+        "task_correct": 4,
+        "accuracy": 1.0,
+        "false_emission": 0,
+        "wrong_answer": 0,
+        "missed_answer": 0,
+        "hallucination_or_unsupported_answer": 0
+      },
+      "latency": {
+        "item_seconds_sum": 6.037,
+        "item_seconds_mean": 0.755,
+        "item_seconds_median": 0.665,
+        "item_seconds_min": 0.612,
+        "item_seconds_max": 0.986
+      },
+      "note": "Window limits are excluded from ordinary accuracy and are never counted as correct abstentions."
+    },
+    "constructed_window": {
+      "n": 8,
+      "window_limit": 0,
+      "transport_error": 0,
+      "ordinary_excluding_window": {
+        "n": 8,
+        "task_correct": 8,
+        "accuracy": 1.0,
+        "false_emission": 0,
+        "wrong_answer": 0,
+        "missed_answer": 0,
+        "hallucination_or_unsupported_answer": 0
+      },
+      "gold_answer_excluding_window": {
+        "n": 6,
+        "task_correct": 6,
+        "accuracy": 1.0,
+        "false_emission": 0,
+        "wrong_answer": 0,
+        "missed_answer": 0,
+        "hallucination_or_unsupported_answer": 0
+      },
+      "gold_abstain_excluding_window": {
+        "n": 2,
+        "task_correct": 2,
+        "accuracy": 1.0,
+        "false_emission": 0,
+        "wrong_answer": 0,
+        "missed_answer": 0,
+        "hallucination_or_unsupported_answer": 0
+      },
+      "latency": {
+        "item_seconds_sum": 8.421,
+        "item_seconds_mean": 1.053,
+        "item_seconds_median": 0.938,
+        "item_seconds_min": 0.619,
+        "item_seconds_max": 1.446
+      },
+      "note": "Window limits are excluded from ordinary accuracy and are never counted as correct abstentions."
+    },
+    "tokens": {
+      "prompt_tokens": 18878,
+      "completion_tokens": 600,
+      "total_tokens": 19478,
+      "writer_calls": 16
+    },
+    "reasons": {
+      "base_writer_complete": 10,
+      "base_writer_abstain": 6
+    }
+  },
+  "license_notes": {
+    "constructed_items": "Original constructed official-local items; not a third-party benchmark score.",
+    "CRAG": "CC BY-NC 4.0 — not run as an official commercial score or as an evaluation for commercial product development.",
+    "NoLiMa": "Adobe Research License excludes commercial product development — not run as an official commercial score or as an evaluation for commercial product development."
+  }
+}

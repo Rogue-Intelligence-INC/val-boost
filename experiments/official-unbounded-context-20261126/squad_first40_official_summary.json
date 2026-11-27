@@ -1,0 +1,101 @@
+{
+  "bench": "Official SQuAD 2.0 validation subset",
+  "license": "CC BY-SA 4.0",
+  "may_be_official_commercial_score": false,
+  "commercial_use_allowed_with_attribution": true,
+  "score_is_official_squad_leaderboard_or_full_dev": false,
+  "official_metric": "evaluate-v2.0.py EM/F1 (HasAns/NoAns) on the non-window subset items",
+  "selection": {
+    "official_dev_path": "data/squad_v2/dev-v2.0.json",
+    "official_version": "v2.0",
+    "official_dev_n": 11873,
+    "n_fit_100x500_no_truncation": 11873,
+    "n_blocked_by_ingest_cap": 0,
+    "selection": "first 20 HasAns + first 20 NoAns by official id among items that fit 100x500 after 500-char line wrap only",
+    "n_has": 20,
+    "n_noans": 20,
+    "n_chosen": 40
+  },
+  "started": "2026-11-27 01:04:33 Asia/Taipei (UTC+8)",
+  "ended": "2026-11-27 01:07:02 Asia/Taipei (UTC+8)",
+  "timezone": "Asia/Taipei (UTC+8)",
+  "binding": {
+    "model": "mistral-24b-valhalla-q4",
+    "base_url": "http://127.0.0.1:18082/v1",
+    "protocol": "openai_compatible",
+    "source": "local",
+    "bound": true
+  },
+  "health_24b": true,
+  "policy": "fate_verified",
+  "require_complete_verification": true,
+  "n_ctx": 2048,
+  "n": 40,
+  "decision_accuracy": {
+    "score_kind": "product-aligned decision accuracy on this subset (not official SQuAD EM/F1)",
+    "ordinary_excluding_window": {
+      "n": 40,
+      "task_correct": 24,
+      "accuracy": 0.6
+    },
+    "gold_answer_excluding_window": {
+      "n": 20,
+      "task_correct": 4,
+      "accuracy": 0.2
+    },
+    "gold_abstain_excluding_window": {
+      "n": 20,
+      "task_correct": 20,
+      "accuracy": 1.0
+    },
+    "window_limit": 0,
+    "transport_error": 0,
+    "note": "Window limits are excluded from ordinary accuracy and are never counted as correct abstentions."
+  },
+  "official_squad_v2_scores_excluding_window": {
+    "exact": 50.0,
+    "f1": 55.17316017316017,
+    "total": 40,
+    "HasAns_exact": 0.0,
+    "HasAns_f1": 10.346320346320345,
+    "HasAns_total": 20,
+    "NoAns_exact": 100.0,
+    "NoAns_f1": 100.0,
+    "NoAns_total": 20,
+    "_returncode": 0
+  },
+  "reasons": {
+    "one_or_more_facets_unverified": 36,
+    "joint_answer": 4
+  },
+  "latency": {
+    "wall_seconds": 149.889,
+    "item_seconds_sum": 149.852,
+    "item_seconds_mean": 3.746,
+    "item_seconds_median": 3.873,
+    "item_seconds_min": 1.657,
+    "item_seconds_max": 5.473
+  },
+  "tokens": {
+    "writer_calls_total": 74,
+    "writer_usage_totals": {
+      "n": 74,
+      "prompt_tokens": 26737,
+      "completion_tokens": 2193,
+      "total_tokens": 28930
+    },
+    "fate_probe_calls_total": 114,
+    "fate_probe_usage_totals": {
+      "n": 114,
+      "prompt_tokens": 60876,
+      "completion_tokens": 4479,
+      "total_tokens": 65355
+    },
+    "llm_tokens_total": {
+      "prompt_tokens": 87613,
+      "completion_tokens": 6672,
+      "total_tokens": 94285
+    }
+  },
+  "note": "Official SQuAD abstain is an empty-string prediction. Product abstain text is mapped to ''. Window/transport items are omitted from official EM/F1 so they cannot be counted as correct NoAns abstentions. This is a 40-item official-dev subset, not the full 11,873-item official dev score."
+}

@@ -1,0 +1,99 @@
+{
+  "title": "Official LongBench v2 fit-subset, untruncated, paused",
+  "lifted_limits_not_product_default_2048": true,
+  "actual_n_ctx": 32768,
+  "not_503_item_official_average": true,
+  "not_complete_fit_subset_score": true,
+  "official_dump": {
+    "n_items": 503,
+    "word_count_min": 8205,
+    "word_count_max": 1380741,
+    "shortest_id": "66f37eb9821e116aacb2d295",
+    "read_only": true,
+    "source_note": "Official LongBench v2 dump was read only from a local cache; the dump itself is not published in this repository."
+  },
+  "scan": {
+    "note": "Shortest official prompts were scanned against n_ctx=32768. About 34 items fit. The 35th scanned item (id 66fcfb5fbb02136c067c93ae, 9550 words, 32837 tokens) did not fit. Later items were not required for this count.",
+    "n_fit_about": 34,
+    "first_nonfit_id": "66fcfb5fbb02136c067c93ae",
+    "first_nonfit_words": 9550,
+    "first_nonfit_tokens": 32837
+  },
+  "status": "paused",
+  "paused_by": "user t77u",
+  "paused_around": "2026-11-27 20:00 Asia/Taipei (UTC+8)",
+  "log_last_updated": "2026-11-27 19:53:25 Asia/Taipei (UTC+8)",
+  "official_completed": [
+    {
+      "id": "66f37eb9821e116aacb2d295",
+      "words": 8205,
+      "pred": null,
+      "gold": "B",
+      "ok": false,
+      "seconds": 147.232
+    },
+    {
+      "id": "66f245cc821e116aacb28698",
+      "words": 8225,
+      "pred": null,
+      "gold": "C",
+      "ok": false,
+      "seconds": 225.392
+    },
+    {
+      "id": "66f6bcf3bb02136c067c2703",
+      "words": 8293,
+      "pred": null,
+      "gold": "A",
+      "ok": false,
+      "seconds": 240.426
+    },
+    {
+      "id": "66ed2c87821e116aacb1f149",
+      "words": 8301,
+      "pred": null,
+      "gold": "A",
+      "ok": false,
+      "seconds": 1988.491
+    },
+    {
+      "id": "66ec1de5821e116aacb1adca",
+      "words": 8362,
+      "pred": null,
+      "gold": "D",
+      "ok": false,
+      "seconds": 1792.565
+    },
+    {
+      "id": "66f2e0bc821e116aacb2bf37",
+      "words": 8388,
+      "pred": null,
+      "gold": "D",
+      "ok": false,
+      "seconds": 136.387
+    },
+    {
+      "id": "6708a096bb02136c067d1789",
+      "words": 8398,
+      "pred": null,
+      "gold": "D",
+      "ok": false,
+      "seconds": 2365.832
+    },
+    {
+      "id": "66ec356a821e116aacb1c22b",
+      "words": 8474,
+      "pred": null,
+      "gold": "C",
+      "ok": false,
+      "seconds": 132.991
+    }
+  ],
+  "official_interrupted": {
+    "id": "66f9625fbb02136c067c5456",
+    "words": 8596,
+    "note": "Started; interrupted mid-item when the run was paused. No completion line."
+  },
+  "no_boost_arm": "not started",
+  "pattern_note": "Same over-abstention pattern as the official RULER subset: no option emitted, pred=None, ok=False. Not a 503-item official average and not a complete fit-subset score."
+}

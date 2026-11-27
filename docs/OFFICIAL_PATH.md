@@ -26,11 +26,13 @@ Boost is an optimizer, not an interceptor. Official Fate on the bound model is c
 ## Invariants
 
 - `require_complete_verification` stays on.
-- `n_ctx` is not raised by the official runner.
+- `n_ctx` is not raised by the official runner. Product default remains the operator's bound window (the published default official P0 used 2048). A later lifted-limits suite used an operator-started server at `-c 32768`; those scores are not product-default 2048 official scores. Some run JSON files still say `n_ctx=2048` / `n_ctx_raised=false`; public reporting follows the actual server `-c`.
 - Official ingest: 1–100 nonempty lines, each at most 500 characters (`parse_document`).
 - Window limits are recorded separately from ordinary accuracy and are never counted as correct abstentions.
+- Official and no-Boost arms must not be averaged together when sample counts or task sets differ.
 - Do not present unofficial intermediate scores as the product score.
 
-## Latest complete official run
+## Latest official suites
 
-See [../experiments/official-local-dual-strengthen-20261126/](../experiments/official-local-dual-strengthen-20261126/) and [EXPERIMENTS.md](EXPERIMENTS.md). Official local P0: 30/30 (10/10 + 20/20), window 0, 6 dual-strength reinforcements, 2026-11-26 21:36:32–21:51:43 Asia/Taipei (UTC+8).
+- **Lifted-limits, server `-c 32768` (2026-11-27, Asia/Taipei UTC+8):** [../experiments/official-unbounded-context-20261126/](../experiments/official-unbounded-context-20261126/) and [EXPERIMENTS.md](EXPERIMENTS.md). Official P0 30/30, but this is not the product-default 2048 official score. Raising the window let the official path pack constructed 32K items; over-abstention on items that should be answered did not go away (RULER official scored items all 0; LongBench v2 paused after 8 official items, all `pred=None`).
+- **Product-default official local P0, `n_ctx=2048` (2026-11-26):** [../experiments/official-local-dual-strengthen-20261126/](../experiments/official-local-dual-strengthen-20261126/). Official local P0: 30/30 (10/10 + 20/20), window 0, 6 dual-strength reinforcements, 2026-11-26 21:36:32–21:51:43 Asia/Taipei (UTC+8). That directory was not overwritten.

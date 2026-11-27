@@ -1,0 +1,76 @@
+{
+  "bench": "Official SQuAD 2.0 validation subset, bound model without official Boost",
+  "not_the_product_score": true,
+  "license": "CC BY-SA 4.0",
+  "may_be_official_commercial_score": false,
+  "score_is_official_squad_leaderboard_or_full_dev": false,
+  "official_metric": "evaluate-v2.0.py EM/F1 (HasAns/NoAns) on the non-window subset items",
+  "started": "2026-11-27 01:10:04 Asia/Taipei (UTC+8)",
+  "ended": "2026-11-27 01:10:35 Asia/Taipei (UTC+8)",
+  "timezone": "Asia/Taipei (UTC+8)",
+  "binding": {
+    "model": "mistral-24b-valhalla-q4",
+    "base_url": "http://127.0.0.1:18082/v1",
+    "protocol": "openai_compatible",
+    "source": "local",
+    "bound": true
+  },
+  "n": 40,
+  "n_ctx": 2048,
+  "decision_accuracy": {
+    "score_kind": "product-aligned decision accuracy on this subset (not official SQuAD EM/F1)",
+    "not_the_product_score": true,
+    "ordinary_excluding_window": {
+      "n": 40,
+      "task_correct": 29,
+      "accuracy": 0.725
+    },
+    "gold_answer_excluding_window": {
+      "n": 20,
+      "task_correct": 19,
+      "accuracy": 0.95
+    },
+    "gold_abstain_excluding_window": {
+      "n": 20,
+      "task_correct": 10,
+      "accuracy": 0.5
+    },
+    "window_limit": 0,
+    "transport_error": 0,
+    "note": "Window limits are excluded from ordinary accuracy and are never counted as correct abstentions."
+  },
+  "official_squad_v2_scores_excluding_window": {
+    "exact": 40.0,
+    "f1": 55.48873348873349,
+    "total": 40,
+    "HasAns_exact": 30.0,
+    "HasAns_f1": 60.977466977466975,
+    "HasAns_total": 20,
+    "NoAns_exact": 50.0,
+    "NoAns_f1": 50.0,
+    "NoAns_total": 20,
+    "_returncode": 0
+  },
+  "reasons": {
+    "base_writer_complete": 29,
+    "base_writer_abstain": 11
+  },
+  "latency": {
+    "wall_seconds": 31.099,
+    "item_seconds_sum": 31.101,
+    "item_seconds_mean": 0.778,
+    "item_seconds_median": 0.748,
+    "item_seconds_min": 0.611,
+    "item_seconds_max": 1.098
+  },
+  "tokens": {
+    "writer_calls_total": 40,
+    "writer_usage_totals": {
+      "n": 40,
+      "prompt_tokens": 13490,
+      "completion_tokens": 1433,
+      "total_tokens": 14923
+    }
+  },
+  "note": "Comparison arm only: local_answer on the official passage body. Window items are omitted from official EM/F1. Same next 40-item official-dev subset (offset 20) as the official Boost arm in this folder."
+}

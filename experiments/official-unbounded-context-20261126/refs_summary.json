@@ -1,0 +1,281 @@
+{
+  "title": "Historical context-protocol comparisons on the current official fate_verified path",
+  "not_historical_engine_scores": true,
+  "context_is_not_unlimited": true,
+  "n_ctx": 2048,
+  "n_ctx_raised": false,
+  "timezone": "Asia/Taipei (UTC+8)",
+  "started": "2026-11-27 01:11:40 Asia/Taipei (UTC+8)",
+  "official_ended": "2026-11-27 01:18:11 Asia/Taipei (UTC+8)",
+  "ended": "2026-11-27 01:18:29 Asia/Taipei (UTC+8)",
+  "binding": {
+    "model": "mistral-24b-valhalla-q4",
+    "base_url": "http://127.0.0.1:18082/v1",
+    "protocol": "openai_compatible",
+    "source": "local",
+    "bound": true
+  },
+  "historical_references": {
+    "needle_session_v1": {
+      "path": "VAL-LLM-BOOST-FRAMEWORK\\output\\industry-benchmarks-2026-11-19\\needle.stdout.json",
+      "historical_score": "4/4 recall on depths 5/10/20/30",
+      "historical_stack": "production_stack=false, long_chain_rust=false, fate_pretrain_passes=0",
+      "not_current_official_product_score": true
+    },
+    "versioned_order": {
+      "path": "VAL-LLM-BOOST-FRAMEWORK\\output\\fate-complement-order-2026-11-19\\results.json",
+      "historical_completion": "mixed 6/6, mixed-reversed 4/6, overall completion 14/16 (highest_only 7)",
+      "historical_stack": "old complement/local_judge + gateway, not official fate_verified+24B",
+      "not_current_official_product_score": true
+    }
+  },
+  "official_boost": {
+    "wall_seconds": 390.709,
+    "all": {
+      "n": 16,
+      "window_limit": 0,
+      "transport_error": 0,
+      "ordinary_excluding_window": {
+        "n": 16,
+        "task_correct": 8,
+        "accuracy": 0.5,
+        "false_emission": 0,
+        "wrong_answer": 0,
+        "missed_answer": 8,
+        "needle_recall": 4
+      },
+      "latency": {
+        "item_seconds_sum": 390.688,
+        "item_seconds_mean": 24.418,
+        "item_seconds_median": 22.674,
+        "item_seconds_min": 9.224,
+        "item_seconds_max": 87.478
+      },
+      "note": "Window limits are excluded from ordinary accuracy and are never counted as correct abstentions."
+    },
+    "needle_session_v1": {
+      "n": 4,
+      "window_limit": 0,
+      "transport_error": 0,
+      "ordinary_excluding_window": {
+        "n": 4,
+        "task_correct": 4,
+        "accuracy": 1.0,
+        "false_emission": 0,
+        "wrong_answer": 0,
+        "missed_answer": 0,
+        "needle_recall": 4
+      },
+      "latency": {
+        "item_seconds_sum": 154.455,
+        "item_seconds_mean": 38.614,
+        "item_seconds_median": 28.877,
+        "item_seconds_min": 9.224,
+        "item_seconds_max": 87.478
+      },
+      "note": "Window limits are excluded from ordinary accuracy and are never counted as correct abstentions."
+    },
+    "versioned_order": {
+      "n": 12,
+      "window_limit": 0,
+      "transport_error": 0,
+      "ordinary_excluding_window": {
+        "n": 12,
+        "task_correct": 4,
+        "accuracy": 0.3333333333333333,
+        "false_emission": 0,
+        "wrong_answer": 0,
+        "missed_answer": 8,
+        "needle_recall": 0
+      },
+      "latency": {
+        "item_seconds_sum": 236.233,
+        "item_seconds_mean": 19.686,
+        "item_seconds_median": 22.674,
+        "item_seconds_min": 11.921,
+        "item_seconds_max": 25.693
+      },
+      "note": "Window limits are excluded from ordinary accuracy and are never counted as correct abstentions."
+    },
+    "order_mixed": {
+      "n": 6,
+      "window_limit": 0,
+      "transport_error": 0,
+      "ordinary_excluding_window": {
+        "n": 6,
+        "task_correct": 2,
+        "accuracy": 0.3333333333333333,
+        "false_emission": 0,
+        "wrong_answer": 0,
+        "missed_answer": 4,
+        "needle_recall": 0
+      },
+      "latency": {
+        "item_seconds_sum": 118.932,
+        "item_seconds_mean": 19.822,
+        "item_seconds_median": 22.474,
+        "item_seconds_min": 11.921,
+        "item_seconds_max": 25.693
+      },
+      "note": "Window limits are excluded from ordinary accuracy and are never counted as correct abstentions."
+    },
+    "order_mixed_reversed": {
+      "n": 6,
+      "window_limit": 0,
+      "transport_error": 0,
+      "ordinary_excluding_window": {
+        "n": 6,
+        "task_correct": 2,
+        "accuracy": 0.3333333333333333,
+        "false_emission": 0,
+        "wrong_answer": 0,
+        "missed_answer": 4,
+        "needle_recall": 0
+      },
+      "latency": {
+        "item_seconds_sum": 117.301,
+        "item_seconds_mean": 19.55,
+        "item_seconds_median": 22.781,
+        "item_seconds_min": 12.176,
+        "item_seconds_max": 24.116
+      },
+      "note": "Window limits are excluded from ordinary accuracy and are never counted as correct abstentions."
+    },
+    "tokens": {
+      "prompt_tokens": 85092,
+      "completion_tokens": 18545,
+      "total_tokens": 103637,
+      "writer_calls": 32,
+      "probe_calls": 79
+    },
+    "reasons": {
+      "joint_answer": 4,
+      "forward_signal_tie": 4,
+      "one_or_more_facets_unverified": 6,
+      "high_similarity_near_name": 2
+    }
+  },
+  "no_boost_not_the_product_score": {
+    "wall_seconds": 18.479,
+    "all": {
+      "n": 16,
+      "window_limit": 0,
+      "transport_error": 0,
+      "ordinary_excluding_window": {
+        "n": 16,
+        "task_correct": 16,
+        "accuracy": 1.0,
+        "false_emission": 0,
+        "wrong_answer": 0,
+        "missed_answer": 0,
+        "needle_recall": 4
+      },
+      "latency": {
+        "item_seconds_sum": 18.477,
+        "item_seconds_mean": 1.155,
+        "item_seconds_median": 1.244,
+        "item_seconds_min": 0.592,
+        "item_seconds_max": 1.597
+      },
+      "note": "Window limits are excluded from ordinary accuracy and are never counted as correct abstentions."
+    },
+    "needle_session_v1": {
+      "n": 4,
+      "window_limit": 0,
+      "transport_error": 0,
+      "ordinary_excluding_window": {
+        "n": 4,
+        "task_correct": 4,
+        "accuracy": 1.0,
+        "false_emission": 0,
+        "wrong_answer": 0,
+        "missed_answer": 0,
+        "needle_recall": 4
+      },
+      "latency": {
+        "item_seconds_sum": 4.664,
+        "item_seconds_mean": 1.166,
+        "item_seconds_median": 1.157,
+        "item_seconds_min": 1.017,
+        "item_seconds_max": 1.332
+      },
+      "note": "Window limits are excluded from ordinary accuracy and are never counted as correct abstentions."
+    },
+    "versioned_order": {
+      "n": 12,
+      "window_limit": 0,
+      "transport_error": 0,
+      "ordinary_excluding_window": {
+        "n": 12,
+        "task_correct": 12,
+        "accuracy": 1.0,
+        "false_emission": 0,
+        "wrong_answer": 0,
+        "missed_answer": 0,
+        "needle_recall": 0
+      },
+      "latency": {
+        "item_seconds_sum": 13.813,
+        "item_seconds_mean": 1.151,
+        "item_seconds_median": 1.268,
+        "item_seconds_min": 0.592,
+        "item_seconds_max": 1.597
+      },
+      "note": "Window limits are excluded from ordinary accuracy and are never counted as correct abstentions."
+    },
+    "order_mixed": {
+      "n": 6,
+      "window_limit": 0,
+      "transport_error": 0,
+      "ordinary_excluding_window": {
+        "n": 6,
+        "task_correct": 6,
+        "accuracy": 1.0,
+        "false_emission": 0,
+        "wrong_answer": 0,
+        "missed_answer": 0,
+        "needle_recall": 0
+      },
+      "latency": {
+        "item_seconds_sum": 7.414,
+        "item_seconds_mean": 1.236,
+        "item_seconds_median": 1.409,
+        "item_seconds_min": 0.763,
+        "item_seconds_max": 1.597
+      },
+      "note": "Window limits are excluded from ordinary accuracy and are never counted as correct abstentions."
+    },
+    "order_mixed_reversed": {
+      "n": 6,
+      "window_limit": 0,
+      "transport_error": 0,
+      "ordinary_excluding_window": {
+        "n": 6,
+        "task_correct": 6,
+        "accuracy": 1.0,
+        "false_emission": 0,
+        "wrong_answer": 0,
+        "missed_answer": 0,
+        "needle_recall": 0
+      },
+      "latency": {
+        "item_seconds_sum": 6.399,
+        "item_seconds_mean": 1.067,
+        "item_seconds_median": 1.244,
+        "item_seconds_min": 0.592,
+        "item_seconds_max": 1.418
+      },
+      "note": "Window limits are excluded from ordinary accuracy and are never counted as correct abstentions."
+    },
+    "tokens": {
+      "prompt_tokens": 14559,
+      "completion_tokens": 803,
+      "total_tokens": 15362,
+      "writer_calls": 16
+    },
+    "reasons": {
+      "base_writer_complete": 12,
+      "base_writer_abstain": 4
+    }
+  }
+}
